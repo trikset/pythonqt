@@ -68,7 +68,7 @@ PyObject* PythonQtSignalTarget::call(PyObject* callable, const PythonQtMethodInf
     PyObject* o = callable;
     PyFunctionObject* func = (PyFunctionObject*)o;
     PyCodeObject* code = (PyCodeObject*)func->func_code;
-    if (!(code->co_flags & CO_VARARGS)) {
+    if (code && !(code->co_flags & CO_VARARGS)) {
       numPythonArgs = code->co_argcount;
     } else {
       // variable numbers of arguments allowed
@@ -79,7 +79,7 @@ PyObject* PythonQtSignalTarget::call(PyObject* callable, const PythonQtMethodInf
     if (PyFunction_Check(method->im_func)) {
       PyFunctionObject* func = (PyFunctionObject*)method->im_func;
       PyCodeObject* code = (PyCodeObject*)func->func_code;
-      if (!(code->co_flags & CO_VARARGS)) {
+      if (code && !(code->co_flags & CO_VARARGS)) {
         numPythonArgs = code->co_argcount - 1; // we subtract one because the first is "self"
       } else {
         // variable numbers of arguments allowed
